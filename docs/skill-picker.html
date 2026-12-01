@@ -1,0 +1,199 @@
+<!doctype html>
+<html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Skill Picker</title>
+<style>
+:root{--bg:#f8f4e8;--card:#fffdf6;--ink:#2b2b2b;--soft:#e9efe6;--line:#cfc8b4;--accent:#1f5f8b;--ok:#2d6a3a;--mid:#8a5a00;--bad:#9b2c2c;--fs:20px;--lh:1.6}
+:root[data-theme=dark]{--bg:#22262b;--card:#2b3036;--ink:#e8e6df;--soft:#34403a;--line:#4a5058;--accent:#8cc4ea;--ok:#8fd19e;--mid:#e6b85c;--bad:#f0a0a0}
+*{box-sizing:border-box}
+body{margin:0;background:var(--bg);color:var(--ink);font:var(--fs)/var(--lh) Verdana,"Segoe UI",Arial,sans-serif;letter-spacing:.02em;word-spacing:.08em}
+main{max-width:860px;margin:0 auto;padding:16px}
+h1{font-size:1.6em;line-height:1.25;margin:.4em 0}
+h2{font-size:1.25em;line-height:1.3;margin:0 0 .5em;color:var(--accent)}
+p,li{max-width:62ch;margin:.5em 0}
+ul{padding-left:1.2em}
+.card{background:var(--card);border:2px solid var(--line);border-radius:12px;padding:16px 18px;margin:18px 0}
+.bar{position:sticky;top:0;background:var(--bg);padding:8px 0;z-index:5;display:flex;gap:8px;flex-wrap:wrap;border-bottom:2px solid var(--line)}
+button{font:inherit;font-size:.8em;background:var(--accent);color:var(--bg);border:0;border-radius:8px;padding:8px 14px;cursor:pointer}
+button.alt{background:transparent;color:var(--accent);border:2px solid var(--accent)}
+:root[data-theme=dark] button{color:#10151a}
+.say{float:right;margin-left:8px}
+.tag{display:inline-block;border-radius:6px;padding:0 8px;font-size:.8em;border:2px solid currentColor}
+.Low{color:var(--ok)}.Medium{color:var(--mid)}.High{color:var(--bad)}
+table{border-collapse:collapse;width:100%;font-size:.78em;line-height:1.45}
+th,td{border:1px solid var(--line);padding:8px;text-align:left;vertical-align:top}
+th{background:var(--soft)}
+.scroll{overflow-x:auto}
+details{margin:.5em 0}summary{cursor:pointer;color:var(--accent)}
+pre{white-space:pre-wrap;background:var(--soft);padding:12px;border-radius:8px;font:.8em/1.5 Consolas,Menlo,monospace;letter-spacing:0;word-spacing:0}
+input[type=number]{width:4.6em;font:inherit;font-size:.85em;padding:4px;border:2px solid var(--line);border-radius:6px;background:var(--card);color:var(--ink)}
+input[type=text]{font:inherit;font-size:.85em;padding:4px;border:2px solid var(--line);border-radius:6px;background:var(--card);color:var(--ink);width:11em}
+.big{font-size:1.1em;background:var(--soft);padding:10px 14px;border-left:8px solid var(--accent);border-radius:6px}
+.small{font-size:.75em;opacity:.9}
+ol.steps{padding-left:1.4em}ol.steps li{margin:.7em 0}
+.rank td:first-child{font-weight:bold}
+</style></head>
+<body><main>
+<h1>Skill Picker</h1>
+<p>Which skill helps <b>you</b> understand code that an LLM wrote fast? Compare them, test them on the same code, and let the numbers decide.</p>
+<div class="bar" role="toolbar" aria-label="Reading controls">
+<button class="alt" id="smaller">Text smaller</button><button class="alt" id="bigger">Text bigger</button>
+<button class="alt" id="space">Wider lines</button><button class="alt" id="theme">Dark or light</button>
+<button id="stop" class="alt">Stop audio</button>
+</div>
+
+<section class="card" data-read><button class="say">Read aloud</button>
+<h2>1. Short answer</h2>
+<p class="big">Do not pick by name. Pick by test. This page gives you the test.</p>
+<ul>
+<li>My bet before any test: <b>Archify</b> (pictures, shows what changed), <b>rederive</b> (short questions), and <b>Graphify</b> (ask the code a question).</li>
+<li>This is a bet. I did not run any of these skills.</li>
+<li>Your reading speed is not the problem. A wall of text is. So the best skill makes pictures and short chunks.</li>
+<li>Use the same prompt with every skill (Section 5). It limits the reading.</li>
+</ul></section>
+
+<section class="card" data-read><button class="say">Read aloud</button>
+<h2>2. The skills, side by side</h2>
+<p class="small">Facts come from each project's own pages. "Reading load" is my judgement from those pages, not a measurement.</p>
+<div class="scroll"><table>
+<tr><th>Skill</th><th>You get</th><th>Reading load</th><th>Checks itself against the code?</th><th>Needs</th></tr>
+<tr><td><b>rederive</b></td><td>Short questions, one at a time</td><td><span class="tag Low">Low</span></td><td>Map built from code and git history</td><td>Works in Codex</td></tr>
+<tr><td><b>Archify</b></td><td>5 diagram types in one HTML file. Diff of two snapshots.</td><td><span class="tag Low">Low</span></td><td>Yes. Local validator. Source-linked.</td><td>Node. No API key. Codex yes.</td></tr>
+<tr><td><b>Graphify</b></td><td>Clickable graph, a plain report, and commands: explain, query</td><td><span class="tag Medium">Medium</span></td><td>Yes for code (AST). LLM only for docs and images.</td><td>Python 3.10+. Codex: <code>$graphify</code></td></tr>
+<tr><td><b>Understand-Anything</b></td><td>Graph dashboard, guided tour, explain, onboard, diff</td><td><span class="tag Medium">Medium</span></td><td>No. LLM agents write the graph. Summaries can be wrong.</td><td>Node and a local dashboard. Codex yes. Review before install.</td></tr>
+<tr><td><b>diagram-design</b></td><td>Polished static HTML and SVG diagrams</td><td><span class="tag Low">Low</span></td><td>Not stated. It draws what you describe.</td><td>Nothing to run. Good for slides.</td></tr>
+<tr><td><b>explain-code</b> (several versions)</td><td>Analogy, ASCII diagram, steps, one gotcha</td><td><span class="tag High">High</span></td><td>Reads the code you point at</td><td>Nothing to run</td></tr>
+<tr><td><b>/explain</b> (community versions)</td><td>One has depth modes: shallow, normal, deep, trace. One makes HTML slides.</td><td><span class="tag Medium">Shallow: Low</span></td><td>Reads the code you point at</td><td>I found no built-in /explain. Which one do you use?</td></tr>
+<tr><td><b>Feynman</b> (5 or more different skills)</td><td>Explain simply, find gaps, refine. One makes a PDF.</td><td><span class="tag Medium">Medium</span></td><td>No. It tests wording, not code.</td><td>Nothing to run. Accessibility claim: not verified.</td></tr>
+</table></div>
+<details><summary>Names I could not match</summary>
+<ul><li><b>anatomy</b>: the closest match, <code>cco-anatomy</code>, makes a file map with token costs. It helps the AI, not you. Send me the link if you mean another one.</li>
+<li><b>Dryo</b>: I found nothing with this name. A skill called <code>dry</code> finds duplicate code (jscpd). That helps you simplify, not understand.</li>
+<li><b>code-to-uml, granim, Unfold, quiz-codebase</b> (earlier list): not verified.</li></ul></details>
+</section>
+
+<section class="card" data-read><button class="say">Read aloud</button>
+<h2>3. What the research says about reading</h2>
+<ul>
+<li>One study of programmers with dyslexia found they were not hit as hard reading code as reading prose. Crowded code layout still hurt.</li>
+<li>Interviews with dyslexic engineers: reading other people's code is hard. Linters help. Visual thinking is a strength.</li>
+<li>Style guides agree: left-aligned text, 1.5 line spacing, no italics, no all caps, short lines, short chunks.</li>
+<li>Special fonts (OpenDyslexic and others): a 2026 meta-analysis found no consistent effect. Pick a font you like.</li>
+</ul>
+<p class="small">I do not know whether you have dyslexia. These steps help any slow reader. This page uses them.</p>
+</section>
+
+<section class="card" data-read><button class="say">Read aloud</button>
+<h2>4. How to test: the bake-off</h2>
+<ol class="steps">
+<li><b>Pick one target.</b> About 100 to 250 lines you know. Example below: <code>reconcileProvision</code> in pbgc-r5-generator.</li>
+<li><b>Write the questions first.</b> Before you run any skill. Use the 5 questions below.</li>
+<li><b>Run one skill at a time.</b> Same target. Same prompt (Section 5). Count the words it gives you.</li>
+<li><b>Take the test with the output open.</b> Answer the 5 questions. Score it.</li>
+<li><b>Wait 24 hours. Take the test again with nothing open.</b> That is your recall score.</li>
+<li><b>Check trust.</b> Pick 5 claims from the output. Open the file and line for each. Count the correct ones.</li>
+<li><b>Enter the numbers in Section 6.</b></li>
+</ol></section>
+
+<section class="card" data-read><button class="say">Read aloud</button>
+<h2>5. Test questions and the standing prompt</h2>
+<p class="small">Sample target: <code>reconcileProvision</code> (review.ts). Answers come from my earlier reading of that function. Run the code to confirm them. That is the "oracle" check from the guide.</p>
+<details><summary>Q1. D1 says 1.5%. D2 says 2.0%. D3 says nothing. What does D3 show?</summary><p>2.0%, carried forward from D2, lifecycle unchanged. D1 becomes superseded. D2 is amended.</p></details>
+<details><summary>Q2. D1 says 1.5%. D2 says "not applicable" with no evidence. D3 says 2.0%.</summary><p>D2 keeps 1.5% (carried forward). D3 is amended to 2.0%.</p></details>
+<details><summary>Q3. D1 says 1.5%. D2 is ambiguous.</summary><p>D2 is missing. It needs explicit review. The code does not carry 1.5% forward.</p></details>
+<details><summary>Q4. D1 has proof the provision does not exist. D2 adds it at 1.0%.</summary><p>D2 is amended (provision added). D1's not applicable is superseded.</p></details>
+<details><summary>Q5. Nothing governs yet. D1 is silent. What is D1?</summary><p>Missing. The code does not guess.</p></details>
+<p><b>Standing prompt.</b> Paste it before every skill run.</p>
+<pre id="prompt">Reading budget. I read slowly.
+1. First: ONE sentence. What does this do?
+2. Then a picture: Mermaid or a table. At most 8 boxes.
+3. Then at most 5 bullets. At most 12 words each. No paragraphs.
+4. Put (file:line) after every claim. Mark guesses INFERENCE.
+5. End with ONE question to check me. Wait for my answer.
+6. If I say "more", give only the next chunk.</pre>
+<button id="copyp" class="alt">Copy prompt</button> <span id="copied" class="small"></span>
+</section>
+
+<section class="card"><h2>6. Scorecard</h2>
+<p class="small">Fill one row per skill after each test. Numbers save in this browser. Weights are yours to change.</p>
+<div class="scroll"><table id="score">
+<thead><tr><th>Skill</th><th title="Questions right, 0 to 5">Answers<br>0-5</th><th title="Found the right file and function in 3 minutes: 1 or 0">Found it<br>0-1</th><th title="Explained aloud: 0 to 3">Aloud<br>0-3</th><th title="Same test after 24 hours, 0 to 5">Recall<br>0-5</th><th title="Claims that were true, 0 to 5">Trust<br>0-5</th><th title="How tiring: 1 easy, 5 very tiring">Tiring<br>1-5</th><th>Words<br>read</th></tr></thead>
+<tbody></tbody>
+<tfoot><tr><th>Weight</th><td><input type="number" data-w="a" value="25"></td><td><input type="number" data-w="b" value="10"></td><td><input type="number" data-w="c" value="10"></td><td><input type="number" data-w="d" value="25"></td><td><input type="number" data-w="f" value="20"></td><td><input type="number" data-w="g" value="10"></td><td></td></tr></tfoot></table></div>
+<div class="row" style="margin:10px 0"><input type="text" id="newname" placeholder="Add a skill name"> <button id="add" class="alt">Add</button> <button id="reset" class="alt">Clear numbers</button></div>
+<h2 style="margin-top:18px">Ranking</h2>
+<div class="scroll"><table class="rank" id="rank"><thead><tr><th>Skill</th><th>Score (0-100)</th><th>Words read</th><th>Points per 100 words</th></tr></thead><tbody></tbody></table></div>
+<p class="small">Score = answers, found-it, aloud, recall, trust, and (low) tiredness, each scaled and weighted. "Points per 100 words" shows which skill teaches the most for the least reading.</p>
+<button id="copyr" class="alt">Copy results as text</button> <span id="copied2" class="small"></span>
+</section>
+
+<section class="card" data-read><button class="say">Read aloud</button>
+<h2>7. What to do next</h2>
+<ul>
+<li>Install only skills you have read. One registry marks an Understand-Anything listing as risky, so read its files first.</li>
+<li>Your office computer cannot run Node, Python or servers. Run the tests at home. Bring only the finished pictures to the office.</li>
+<li>Windows and Edge can read pages aloud. Use that for any HTML a skill makes, if your IT allows it.</li>
+<li>Tell me which "anatomy", "Dryo" and "/explain" you meant. I will add them.</li>
+</ul></section>
+</main>
+<script>
+(function(){
+var $=function(s,r){return (r||document).querySelector(s)};
+var root=document.documentElement, fs=20, lh=1.6, wide=false;
+function setVars(){root.style.setProperty('--fs',fs+'px');root.style.setProperty('--lh',lh);}
+$('#smaller').onclick=function(){fs=Math.max(14,fs-2);setVars()};
+$('#bigger').onclick=function(){fs=Math.min(32,fs+2);setVars()};
+$('#space').onclick=function(){wide=!wide;lh=wide?1.9:1.6;document.body.style.letterSpacing=wide?'.06em':'.02em';setVars()};
+$('#theme').onclick=function(){var d=root.getAttribute('data-theme')==='dark';if(d)root.removeAttribute('data-theme');else root.setAttribute('data-theme','dark')};
+// read aloud
+var synth=window.speechSynthesis;
+function say(text){ if(!synth||!window.SpeechSynthesisUtterance){alert('This browser has no read-aloud. Try Edge: Read aloud.');return;} synth.cancel(); var u=new SpeechSynthesisUtterance(text); u.rate=.95; synth.speak(u); }
+$('#stop').onclick=function(){if(synth)synth.cancel()};
+[].forEach.call(document.querySelectorAll('.card[data-read]'),function(c){
+  var b=$('.say',c); b.onclick=function(){ var clone=c.cloneNode(true); [].forEach.call(clone.querySelectorAll('button,pre'),function(n){n.remove()}); say(clone.innerText); };
+});
+// copy helpers
+function copy(text,note){ var done=function(){note.textContent='Copied.';setTimeout(function(){note.textContent=''},2000)};
+  function fallback(){var t=document.createElement('textarea');t.value=text;document.body.appendChild(t);t.select();try{document.execCommand('copy');done()}catch(e){note.textContent='Select and copy by hand.'}t.remove()}
+  if(navigator.clipboard&&navigator.clipboard.writeText){navigator.clipboard.writeText(text).then(done,fallback)}else fallback(); }
+$('#copyp').onclick=function(){copy($('#prompt').textContent,$('#copied'))};
+// scorecard
+var KEY='skillpicker.v1', defaults=['rederive','Archify','Graphify','Understand-Anything','explain-code','/explain','Feynman','diagram-design'];
+var fields=['a','b','c','d','f','g','words'], max={a:5,b:1,c:3,d:5,f:5,g:5};
+var state={rows:defaults.map(function(n){return {name:n}}),w:{a:25,b:10,c:10,d:25,f:20,g:10}};
+try{var s=JSON.parse(localStorage.getItem(KEY)||'null'); if(s&&s.rows)state=s;}catch(e){}
+function save(){try{localStorage.setItem(KEY,JSON.stringify(state))}catch(e){}}
+function build(){
+  var tb=$('#score tbody'); tb.innerHTML='';
+  state.rows.forEach(function(r,i){
+    var tr=document.createElement('tr'); var td=document.createElement('td'); td.textContent=r.name; tr.appendChild(td);
+    fields.forEach(function(f){var t=document.createElement('td'),inp=document.createElement('input');inp.type='number';inp.step='any';
+      if(max[f]!==undefined){inp.min=(f==='g')?1:0;inp.max=max[f];} if(r[f]!==undefined&&r[f]!=='')inp.value=r[f];
+      inp.oninput=function(){r[f]=inp.value===''?'':Number(inp.value);save();rank()};t.appendChild(inp);tr.appendChild(t)});
+    tb.appendChild(tr);
+  });
+  [].forEach.call(document.querySelectorAll('[data-w]'),function(inp){inp.value=state.w[inp.getAttribute('data-w')];inp.oninput=function(){state.w[inp.getAttribute('data-w')]=Number(inp.value)||0;save();rank()}});
+  rank();
+}
+function has(r){return ['a','d','f'].every(function(f){return typeof r[f]==='number'})}
+function score(r){var w=state.w,tot=0,sum=0;
+  function add(k,val){tot+=val*w[k];sum+=w[k]}
+  add('a',(r.a||0)/5); add('b',(r.b||0)/1); add('c',(r.c||0)/3); add('d',(r.d||0)/5); add('f',(r.f||0)/5);
+  add('g',typeof r.g==='number'?(5-r.g)/4:0);
+  return sum?100*tot/sum:0;}
+var lastText='';
+function rank(){
+  var rows=state.rows.filter(has).map(function(r){var s=score(r);return {name:r.name,s:s,words:r.words,per:(typeof r.words==='number'&&r.words>0)?s/(r.words/100):null}});
+  rows.sort(function(x,y){return y.s-x.s});
+  var tb=$('#rank tbody'); tb.innerHTML=''; lastText='Skill | Score | Words | Points per 100 words\n';
+  if(!rows.length){tb.innerHTML='<tr><td colspan="4">Fill Answers, Recall and Trust for at least one skill.</td></tr>';return}
+  rows.forEach(function(r){var tr=document.createElement('tr');
+    [r.name,r.s.toFixed(0),(typeof r.words==='number'?r.words:'-'),(r.per===null?'-':r.per.toFixed(1))].forEach(function(v){var td=document.createElement('td');td.textContent=v;tr.appendChild(td)});
+    tb.appendChild(tr); lastText+=[r.name,r.s.toFixed(0),(typeof r.words==='number'?r.words:'-'),(r.per===null?'-':r.per.toFixed(1))].join(' | ')+'\n'});
+}
+$('#add').onclick=function(){var n=$('#newname').value.trim(); if(!n)return; state.rows.push({name:n});$('#newname').value='';save();build()};
+$('#reset').onclick=function(){state.rows=state.rows.map(function(r){return {name:r.name}});save();build()};
+$('#copyr').onclick=function(){copy(lastText,$('#copied2'))};
+build();
+window.__skillpicker={state:state,rank:rank,score:score};
+})();
+</script></body></html>

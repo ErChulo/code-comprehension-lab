@@ -29,6 +29,7 @@ Build the deck only after you have finished rederive: `map.md` contains the answ
 | `docs/Code-Comprehension-Lab-Guide.pdf` | The five-phase method with Codex CLI setup, prompts, worked example (ASD-STE100 style). |
 | `docs/Rederive-Lab-Guide-Codex.pdf` | Earlier guide: root directory plus Project1..N with rederive in Codex CLI. |
 | `docs/pbgc-r5-guide.html` | First guide: explanation of pbgc-r5-generator with diagrams. |
+| `docs/skill-picker.html` | Single-file page (opens on `file://`). Compares comprehension skills, gives a bake-off test, scores them. Dyslexia-friendly layout, read-aloud. |
 | `deckkit/` | Sources of the builder: `deck-core.cjs` (shared logic), `generator.template.html`, `build-generator.mjs`, `make-deck.mjs` (command-line twin), `sample/`. |
 | `diagrams/*.mmd` | Mermaid sources of the guide's diagrams. |
 | `tools/` | `render-diagrams.sh`, and the scripts that regenerate the two PDFs. |
